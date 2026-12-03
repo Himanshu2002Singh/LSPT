@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { askFor, papers } from './content.js'
+import { askFor, papers } from '../../data/content.js'
 
 const Face = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
@@ -24,25 +24,31 @@ export default function Papers() {
   const all = ready.length === papers.length
 
   return (
-    <div className="desk">
-      <h3 id="tick">Tick what you already have</h3>
-      <fieldset aria-labelledby="tick">
-        {papers.map(([id, name, note]) => (
-          <label key={id} className="doc">
-            <svg viewBox="0 0 160 100" aria-hidden="true">{drawings[id]}</svg>
-            <input type="checkbox" checked={ready.includes(id)} onChange={() => toggle(id)} />
-            <span><b>{name}</b><br />{note}</span>
-          </label>
-        ))}
-        <div className="count">
-          <p role="status"><strong>{ready.length} of {papers.length}</strong> {all ? 'You are all set.' : 'ready'}</p>
-          <a href="#callback">{all ? 'Get a call back' : 'Missing some? Ask for a call anyway'}</a>
+    <section id="papers" className="papers">
+      <div className="wrap">
+        <h2>Get your papers ready</h2>
+        <p>You can apply if you are an adult living in India, earn regularly, and can repay without cutting into household needs.</p>
+        <div className="desk">
+          <h3 id="tick">Tick what you already have</h3>
+          <fieldset aria-labelledby="tick">
+            {papers.map(([id, name, note]) => (
+              <label key={id} className="doc">
+                <svg viewBox="0 0 160 100" aria-hidden="true">{drawings[id]}</svg>
+                <input type="checkbox" checked={ready.includes(id)} onChange={() => toggle(id)} />
+                <span><b>{name}</b><br />{note}</span>
+              </label>
+            ))}
+            <div className="count">
+              <p role="status"><strong>{ready.length} of {papers.length}</strong> {all ? 'You are all set.' : 'ready'}</p>
+              <a href="#callback">{all ? 'Get a call back' : 'Missing some? Ask for a call anyway'}</a>
+            </div>
+          </fieldset>
+          <div className="ask">
+            <h3>Before you sign, ask us for</h3>
+            <ul>{askFor.map(([what, why]) => <li key={what}><b>{what}</b>{why}</li>)}</ul>
+          </div>
         </div>
-      </fieldset>
-      <div className="ask">
-        <h3>Before you sign, ask us for</h3>
-        <ul>{askFor.map(([what, why]) => <li key={what}><b>{what}</b>{why}</li>)}</ul>
       </div>
-    </div>
+    </section>
   )
 }

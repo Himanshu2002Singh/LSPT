@@ -1,0 +1,3 @@
+/* WhatsApp button */
+.wa { position: fixed; right: 0.65rem; bottom: 1rem; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.wa:hover, .wa:focus-visible { background: #128c4a; }

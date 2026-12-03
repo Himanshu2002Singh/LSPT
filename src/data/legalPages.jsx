@@ -1,4 +1,4 @@
-import { company } from './content.js'
+import { company } from './company.js'
 
 const mail = <a href={`mailto:${company.email}`}>{company.email}</a>
 
@@ -8,7 +8,7 @@ export const legalPages = {
     body: [
       ['What we collect', 'When you ask for a call back, we receive your name, mobile number, town, the loan you chose and the amount. Do not send Aadhaar, PAN or bank details through this website.'],
       ['Why we use it', 'To call you about the loan you asked for, and to keep a record of that request.'],
-      ['Who sees it', 'Our staff, and the lender if you decide to apply. We do not sell your details. The request reaches us by email, and the companies that run our website and email process it for us. Photographs on this site load from Unsplash, and the map from Google. Both can see your IP address.'],
+      ['Who sees it', 'Our staff, and the lender if you decide to apply. We do not sell your details. The request reaches us by email, and the companies that run our website and email process it for us. Photographs on this site load from Pexels, and the map from Google. Both can see your IP address.'],
       ['Your choices', <>Write to {mail} to see, correct or delete your details, or to stop our calls.</>],
     ],
   },
@@ -30,13 +30,4 @@ export const legalPages = {
       ['Cancelling a request', <>You can withdraw a call-back request at any time by writing to {mail}.</>],
     ],
   },
-}
-
-export default function Legal({ page }) {
-  return (
-    <article className="wrap legal">
-      <h1>{page.title}</h1>
-      {page.body.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
-    </article>
-  )
 }

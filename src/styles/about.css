@@ -1,0 +1,29 @@
+/* About: a founder in each corner, standing on the dark band that carries their thought */
+.founders { display: grid; grid-template-columns: 1fr minmax(0, 40rem) 1fr; align-items: end; padding: 1.5rem clamp(1rem, 4vw, 5rem) 0; background: var(--haldi); }
+.founders div { grid-area: 1 / 2; align-self: center; padding: 1rem 1rem 2.5rem; text-align: center; }
+.founders div p { max-width: 36ch; margin: 1.5rem auto 0; font-size: 1.3rem; text-wrap: balance; }
+.founders figure { position: relative; grid-row: 1; width: min(26vw, 25rem, 56svh - 3.25rem); margin: 0; }
+.founders figure:last-child { grid-column: 3; justify-self: end; }
+.founders img { width: 100%; height: auto; }
+.founders figure:last-child img { transform: scaleX(-1); } /* mirrored, so both founders face the middle */
+.founders figcaption { position: absolute; inset: auto 0 0.75rem; color: #fff; font-size: 1.3rem; font-weight: 640; text-align: center; }
+.thought { text-align: center; padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--ink); color: #fff; }
+.thought figure { margin-block: 0; }
+.thought blockquote { max-width: 34ch; margin: 0 auto; text-wrap: balance; font-size: clamp(1.6rem, 3.2vw, 2.9rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.thought figcaption { margin-top: 1.75rem; }
+
+.purpose { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.purpose div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1rem var(--gap); align-items: start; }
+.purpose p { max-width: 36ch; font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.35; }
+
+@media (max-width: 60rem) {
+  .founders { grid-template-columns: 1fr 1fr; padding-inline: var(--pad); }
+  .founders div { grid-area: 1 / 1 / auto / -1; padding: 1rem 0 2rem; }
+  .founders figure { grid-row: 2; width: min(100%, 20rem); }
+  .founders figure:last-child { grid-column: 2; }
+  .purpose div { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 38rem) {
+  .founders figcaption { font-size: 1.1rem; }
+}

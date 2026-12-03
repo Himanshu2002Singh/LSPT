@@ -1,5 +1,5 @@
-import { steps } from './content.js'
-import { rupees, schedule } from './loan.js'
+import { steps } from '../../data/content.js'
+import { rupees, schedule } from '../../utils/loan.js'
 
 const Phone = () => (
   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
@@ -37,7 +37,8 @@ export default function Steps({ plan }) {
   ]
 
   return (
-    <>
+    <section id="how" className="wrap">
+      <h2>From first call to money in the bank</h2>
       <ol className="steps">
         {steps.map(([title, text], i) => (
           <li key={title}>
@@ -48,6 +49,6 @@ export default function Steps({ plan }) {
         ))}
       </ol>
       <p className="note">Example figures, taken from the calculator at the top. Fees are extra and are listed in your offer.</p>
-    </>
+    </section>
   )
 }

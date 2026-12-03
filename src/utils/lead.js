@@ -1,4 +1,4 @@
-import { loans } from './content.js'
+import { loans } from '../data/content.js'
 
 // Shared by the form and the server, so both accept exactly the same thing.
 export function parseLead(input) {

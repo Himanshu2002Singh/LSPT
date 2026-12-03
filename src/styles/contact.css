@@ -1,0 +1,15 @@
+/* Contact */
+.reach { background: var(--haldi); }
+.reach .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 7rem); padding-block: clamp(2.25rem, 4vw, 4rem); }
+.reach dl { display: grid; grid-template-columns: auto 1fr; margin: 2rem 0 0; }
+.reach dt, .reach dd { margin: 0; padding: 0.8rem 0 0.7rem; border-top: 1px solid var(--ink); }
+.reach dt { padding-right: 2rem; }
+.reach dd { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.reach address { max-width: 30ch; font-style: normal; }
+.reach .map { height: 100%; min-height: 22rem; }
+.reach + .callback { margin-top: 0; }
+.reach + .callback .contact { display: none; } /* already listed above */
+
+@media (max-width: 60rem) {
+  .reach .wrap { grid-template-columns: 1fr; }
+}

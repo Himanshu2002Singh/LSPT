@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { schedule } from '../src/loan.js'
-import { parseLead } from '../src/lead.js'
+import { schedule } from '../src/utils/loan.js'
+import { parseLead } from '../src/utils/lead.js'
 import handler from '../api/lead.js'
 
 test('instalments clear the loan exactly', () => {

@@ -1,0 +1,50 @@
+:root {
+  --ink: #0d0d0d;
+  --soft: #555;
+  --line: #d9d9d9;
+  --wash: #f2f2f2;
+  --haldi: #ffb81c;
+  --gap: clamp(1.25rem, 3vw, 2.5rem);
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --space: clamp(4rem, 9vw, 8rem);
+  font: 400 1.125rem/1.5 'Anek Latin Variable', 'Nirmala UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.1rem;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+input, select, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+h1, h2 { font-stretch: 112%; font-weight: 640; letter-spacing: -0.025em; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.4rem); max-width: 18ch; }
+h3 { font-size: 1.375rem; font-weight: 640; line-height: 1.2; }
+p { text-wrap: pretty; }
+
+.wrap { max-width: 90rem; margin-inline: auto; padding-inline: var(--pad); }
+section.wrap { padding-block: var(--space) 0; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; background: #fff; padding: 0.5rem 1rem; }
+
+.btn {
+  display: inline-block; padding: 0.8rem 1.4rem 0.7rem; border: 0; cursor: pointer;
+  background: var(--ink); color: #fff; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { background: #333; }
+.note { font-size: 0.95rem; line-height: 1.4; }
+
+@media (max-width: 38rem) {
+  h1 { font-size: 9.7vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}

@@ -1,10 +1,7 @@
-import { company } from './content.js'
+import { whatsappLink } from '../../data/company.js'
 
-export const whatsappLink =
-  company.whatsapp &&
-  `https://wa.me/91${company.whatsapp}?text=${encodeURIComponent('Hello, I would like to know about your loans.')}`
-
-export default function WhatsApp() {
+export default function WhatsAppButton() {
+  if (!whatsappLink) return null
   return (
     <a className="wa" href={whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">

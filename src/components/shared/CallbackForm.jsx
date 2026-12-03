@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { company, loans } from './content.js'
-import { leadText, parseLead } from './lead.js'
+import { company } from '../../data/company.js'
+import { loans } from '../../data/content.js'
+import { leadText, parseLead } from '../../utils/lead.js'
 
 export default function CallbackForm({ amount, loan }) {
   const [errors, setErrors] = useState({})

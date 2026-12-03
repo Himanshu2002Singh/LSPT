@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { rupees, schedule } from './loan.js'
+import { rupees, schedule } from '../../utils/loan.js'
 
 function Slider({ label, value, shown, ...range }) {
   return (
@@ -24,7 +24,7 @@ export default function Hero({ plan, setPlan }) {
       <div className="wrap">
         <div className="pitch">
           <h1>Small loans that get lighter every month</h1>
-          <p lang="hi">हर किस्त के साथ बोझ थोड़ा हल्का।</p>
+          <p lang="hi">हर किश्त के साथ बोझ थोड़ा हल्का।</p>
           <p>For your shop, your group or your home. See every instalment before you sign.</p>
           <a className="btn" href="#callback">Get a call back</a>
         </div>

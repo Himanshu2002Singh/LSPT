@@ -1,0 +1,44 @@
+/* Hero: the bars are the loan itself, fading as it is repaid, like the logo */
+.hero { background: var(--haldi); overflow: hidden; }
+.hero .wrap {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--gap) clamp(2rem, 7vw, 7rem); align-items: start;
+  padding-top: clamp(2.25rem, 3.6vw, 4rem);
+}
+.pitch p { max-width: 34ch; font-size: 1.3rem; }
+.pitch [lang] { margin-block: 1.4rem 0.3rem; font-weight: 600; }
+.pitch .btn { margin-top: 1.5rem; }
+.calc { display: grid; gap: 1.1rem; }
+.emi { font-size: 1.3rem; }
+.emi strong { font-size: clamp(2.4rem, 4vw, 3.4rem); font-stretch: 112%; font-weight: 640; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.slider { display: grid; grid-template-columns: 1fr auto; }
+.slider output { font-weight: 640; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+
+.bars { position: relative; display: flex; align-items: flex-end; gap: clamp(1px, 0.3vw, 4px); height: clamp(7rem, 20svh, 12rem); margin-top: 2.5rem; }
+.bars i { flex: 1; background: rgb(13 13 13 / var(--ink)); transform-origin: bottom; transition: height 0.25s; animation: rise 0.5s calc(var(--i) * 18ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bars .on { background: #fff; }
+.left { position: absolute; top: -1.25rem; right: max(var(--pad), calc(50% - 45rem + var(--pad))); font-size: 1.3rem; line-height: 1.2; text-align: right; }
+.left strong { display: block; font-size: clamp(2.4rem, 4vw, 3.4rem); font-stretch: 112%; font-weight: 640; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.bars:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+@keyframes rise { from { transform: scaleY(0); } }
+
+/* The whole hero fits the first screen: type follows the window height and the bars fill what is left */
+@media (min-width: 60.01rem) {
+  .hero { display: flex; flex-direction: column; height: min(100svh - 4.2rem, 56rem); min-height: 29.5rem; }
+  .hero .wrap { width: 100%; padding-top: min(3.6vw, 5svh); }
+  .hero h1 { font-size: clamp(2.6rem, min(5.6vw, 10svh), 5.6rem); }
+  .bars { flex: 1; height: auto; min-height: 6.5rem; margin-top: 1.75rem; }
+}
+/* On phones the calculator follows the first screen */
+@media (max-width: 60rem) {
+  .hero { display: flex; flex-direction: column; }
+  .hero .wrap { display: contents; }
+  .pitch { padding: 2rem var(--pad) 0; }
+  .pitch p { font-size: 1.15rem; }
+  .calc { order: 1; padding: 2.5rem var(--pad) 0; background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars i { animation: none; transition: none; }
+}

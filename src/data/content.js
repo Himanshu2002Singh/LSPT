@@ -1,52 +1,58 @@
-// Company details come from .env (see .env.example). The browser reads them
-// through Vite; the call-back email function reads them from the server.
-const env = import.meta.env ?? process.env
-const mobile = (value = '') => value.replace(/\D/g, '').slice(-10)
+export const nav = [
+  ['/', 'Home'],
+  ['/about', 'About us'],
+  ['/services', 'Services'],
+  ['/contact', 'Contact us'],
+]
 
-export const company = {
-  name: 'Laccho Solutions Private Limited',
-  email: env.VITE_EMAIL || 'lspt1016@gmail.com',
-  phone: mobile(env.VITE_PHONE),
-  whatsapp: mobile(env.VITE_WHATSAPP || env.VITE_PHONE),
-  address: env.VITE_ADDRESS,
-  cin: env.VITE_CIN,
-}
+export const homeSections = [
+  ['/#how', 'How it works'],
+  ['/#papers', 'Documents'],
+  ['/#questions', 'Questions'],
+]
 
-const photo = (id, w, h) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=70`
+const photo = (id) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=760`
 
 export const loans = [
   {
     name: 'Business loan',
     text: 'Buy stock, add a machine or fix up the shop. For small traders, tailors, workshops and home businesses.',
-    image: photo('1691690803358-64d463845bf0', 1100, 720),
-    alt: 'A sewing machine on a work table',
+    uses: ['Festival stock', 'Sewing machines and tools', 'Raw material', 'Counters and signboards'],
+    image: photo(41373889),
+    alt: 'A tailor cutting cloth at his sewing machine',
   },
   {
     name: 'Personal loan',
     text: 'For a wedding, a hospital bill, school fees or a repair at home that cannot wait.',
-    image: photo('1533253386197-6b67a7238177', 800, 720),
-    alt: 'A yellow house with a carved wooden door',
+    uses: ['Medicines and tests', 'Books, uniforms and admission', 'Family functions', 'A leaking roof'],
+    image: photo(8819146),
+    alt: 'A girl in festive clothes hugging her father at home',
   },
   {
     name: 'Group loan',
     text: 'For women who earn together. Members take the loan as a group and stand by each other’s repayments.',
-    image: photo('1794667758054-25965a6a4de1', 800, 600),
-    alt: 'Orange cloth being woven on a handloom',
+    uses: ['Tailoring and weaving', 'Dairy animals', 'Papad, pickle and snacks', 'Shared tools'],
+    image: photo(41208170),
+    alt: 'A group of women in sarees sitting together outside a house',
   },
   {
     name: 'Daily loan',
     text: 'Stock for the cart or stall in the morning, repaid in small amounts from each day’s sales.',
-    image: photo('1519355357922-1dfb572ee127', 800, 600),
-    alt: 'A street cart piled with fruit',
+    uses: ['Vegetables and fruit', 'Tea and snacks', 'Flowers and puja items', 'Toys and small goods'],
+    image: photo(13103276),
+    alt: 'A smiling woman selling vegetables at a market',
   },
   {
     name: 'Appliance loan',
     text: 'Bring home a fridge, a washing machine or furniture now and pay for it in instalments.',
-    image: photo('1642497589194-b0c5f6e16db4', 800, 600),
-    alt: 'A kitchen with a new fridge',
+    uses: ['Coolers and fans', 'Televisions', 'Mixers and gas stoves', 'Beds and cupboards'],
+    image: photo(5591639),
+    alt: 'A woman loading a washing machine at home',
   },
 ]
+
+export const loanId = (loan) => loan.name.toLowerCase().replace(' ', '-')
 
 export const steps = [
   ['Ask for a call', 'Leave your name and mobile number. It takes a minute.'],

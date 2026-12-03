@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer'
-import { company } from '../src/content.js'
-import { leadText, parseLead } from '../src/lead.js'
+import { company } from '../src/data/company.js'
+import { leadText, parseLead } from '../src/utils/lead.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()

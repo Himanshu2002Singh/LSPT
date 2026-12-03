@@ -1,0 +1,27 @@
+/* Call back */
+.callback { margin-top: var(--space); padding-block: var(--space); background: var(--ink); color: #fff; }
+.callback :focus-visible { outline-color: var(--haldi); }
+.callback .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
+.callback h2 + p { max-width: 36ch; margin: 1.25rem 0 2rem; font-size: 1.25rem; }
+.contact li { padding: 0.3rem 0; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+form > div { display: grid; gap: 0.35rem; }
+form div input, select { width: 100%; height: 3.25rem; padding: 0.2rem 0.9rem 0; border: 2px solid #fff; border-radius: 0; background: #fff; color: var(--ink); }
+select { padding-left: 0.65rem; }
+form [aria-invalid='true'] { border-color: var(--haldi); }
+form small { color: var(--haldi); font-size: 1rem; }
+form .btn { align-self: end; height: 3.25rem; background: var(--haldi); color: var(--ink); }
+form .btn:hover { background: #ffc94f; }
+form > p { grid-column: 1 / -1; }
+.trap { position: absolute; left: -99rem; }
+.failed { padding: 1rem; background: #fff; color: var(--ink); }
+.failed a { font-weight: 640; }
+.done { font-size: 1.75rem; font-weight: 600; line-height: 1.25; }
+
+@media (max-width: 60rem) {
+  .callback .wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 38rem) {
+  form { grid-template-columns: 1fr; }
+}
