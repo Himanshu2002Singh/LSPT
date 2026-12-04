@@ -41,7 +41,7 @@ export default function CallbackForm({ amount, loan }) {
     <form onSubmit={submit} noValidate>
       <div><label htmlFor="name">Your name</label><input {...field('name')} autoComplete="name" />{error('name')}</div>
       <div><label htmlFor="phone">Mobile number</label><input {...field('phone')} type="tel" autoComplete="tel" />{error('phone')}</div>
-      <div><label htmlFor="town">Town or village</label><input {...field('town')} autoComplete="address-level2" />{error('town')}</div>
+      <div><label htmlFor="town">City or town</label><input {...field('town')} autoComplete="address-level2" />{error('town')}</div>
       <div>
         <label htmlFor="loan">Loan</label>
         <select {...field('loan')} key={loan} defaultValue={loan}>

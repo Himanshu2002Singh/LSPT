@@ -19,7 +19,7 @@ export default function Steps({ plan }) {
     </div>,
     <div className="chat">
       <p>What is the loan for?</p>
-      <p>A second sewing machine.</p>
+      <p>Upgrading my work setup.</p>
       <p>What can you pay each month?</p>
       <p>About {rupees(Math.ceil(emi / 500) * 500)}.</p>
     </div>,

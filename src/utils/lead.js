@@ -13,7 +13,7 @@ export function parseLead(input) {
   const errors = {}
   if (!lead.name) errors.name = 'Enter your name.'
   if (!/^[6-9]\d{9}$/.test(lead.phone)) errors.phone = 'Enter a 10-digit mobile number.'
-  if (!lead.town) errors.town = 'Enter your town or village.'
+  if (!lead.town) errors.town = 'Enter your city or town.'
   if (!loans.some((l) => l.name === lead.loan)) errors.loan = 'Choose a loan.'
   return { lead, errors, ok: Object.keys(errors).length === 0 }
 }
