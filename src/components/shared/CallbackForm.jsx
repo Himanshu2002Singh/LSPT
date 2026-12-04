@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { company } from '../../data/company.js'
+import { company, phoneText } from '../../data/company.js'
 import { loans } from '../../data/content.js'
 import { leadText, parseLead } from '../../utils/lead.js'
 
@@ -52,12 +52,13 @@ export default function CallbackForm({ amount, loan }) {
       </div>
       <div><label htmlFor="amount">Amount in rupees</label><input {...field('amount')} key={amount} defaultValue={amount} inputMode="numeric" /></div>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="btn" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Ask for a call back'}</button>
+      <button type="submit" className="btn" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Ask for a call back'}</button>
       <p className="note">We use these details only to call you about a loan. <a href="/privacy">Privacy policy</a></p>
       {status === 'failed' && (
         <p className="failed" role="alert">
-          Your request did not go through.{' '}
-          <a href={`mailto:${company.email}?subject=${encodeURIComponent('Call back for a loan')}&body=${encodeURIComponent(leadText(lead))}`}>Send it by email instead</a>
+          Online call-back submission is not active right now.{' '}
+          {company.phone && <><a href={`tel:+91${company.phone}`}>Call {phoneText}</a> or{' '}</>}
+          <a href={`mailto:${company.email}?subject=${encodeURIComponent('Call back for a loan')}&body=${encodeURIComponent(leadText(lead))}`}>send your request by email</a>.
         </p>
       )}
     </form>

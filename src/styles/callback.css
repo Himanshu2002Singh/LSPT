@@ -1,22 +1,28 @@
 /* Call back */
-.callback { margin-top: var(--space); padding-block: var(--space); background: var(--ink); color: #fff; }
-.callback :focus-visible { outline-color: var(--haldi); }
-.callback .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
-.callback h2 + p { max-width: 36ch; margin: 1.25rem 0 2rem; font-size: 1.25rem; }
+.callback { margin-top: var(--space); padding-block: var(--space); background: var(--surface-dark); color: var(--on-brand); }
+.callback :focus-visible { outline-color: var(--brand-on-dark); }
+.callback .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+.callback h2 + p { max-width: 38ch; margin: 1rem 0 1.75rem; font-size: 1.05rem; color: var(--muted-on-dark); }
 .contact li { padding: 0.3rem 0; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+.contact a { display: inline-block; text-decoration: none; transition: color 0.18s ease, transform 0.18s ease; }
+.contact a:hover { color: var(--brand-on-dark); transform: translateX(3px); text-decoration: none; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; align-items: start; }
 form > div { display: grid; gap: 0.35rem; }
-form div input, select { width: 100%; height: 3.25rem; padding: 0.2rem 0.9rem 0; border: 2px solid #fff; border-radius: 0; background: #fff; color: var(--ink); }
+form label { font-size: 0.95rem; font-weight: 500; }
+form div input, select { width: 100%; height: 3rem; padding: 0.2rem 0.85rem; border: 2px solid var(--bg); border-radius: 0.375rem; background: var(--bg); color: var(--ink); }
 select { padding-left: 0.65rem; }
-form [aria-invalid='true'] { border-color: var(--haldi); }
-form small { color: var(--haldi); font-size: 1rem; }
-form .btn { align-self: end; height: 3.25rem; background: var(--haldi); color: var(--ink); }
-form .btn:hover { background: #ffc94f; }
+form [aria-invalid='true'] { border-color: var(--brand-on-dark); }
+form small { color: var(--brand-on-dark); font-size: 0.9rem; }
+form .btn { align-self: end; height: 3rem; background: var(--brand); color: var(--on-brand); }
+form .btn:hover { background: var(--mint); color: var(--deep-green); }
 form > p { grid-column: 1 / -1; }
+.callback .note a { color: var(--brand-on-dark); }
+.callback .note a:hover { color: var(--white); opacity: 1; }
 .trap { position: absolute; left: -99rem; }
-.failed { padding: 1rem; background: #fff; color: var(--ink); }
-.failed a { font-weight: 640; }
-.done { font-size: 1.75rem; font-weight: 600; line-height: 1.25; }
+.failed { padding: 1rem; border-radius: 0.5rem; background: var(--bg); color: var(--ink); font-size: 0.95rem; line-height: 1.5; }
+.failed a { font-weight: 600; color: var(--brand); text-decoration: none; }
+.failed a:hover { color: var(--brand-hover); opacity: 0.85; text-decoration: none; }
+.done { font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
 
 @media (max-width: 60rem) {
   .callback .wrap { grid-template-columns: 1fr; }

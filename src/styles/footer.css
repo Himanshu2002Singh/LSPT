@@ -1,16 +1,19 @@
 /* Footer */
 footer {
   display: grid; grid-template-columns: auto 1fr auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end;
-  padding: 2.5rem max(var(--pad), calc(50% - 45rem + var(--pad))); background: var(--ink); color: #fff; border-top: 1px solid #3a3a3a; font-size: 1rem;
+  padding: 2.5rem max(var(--pad), calc(50% - 45rem + var(--pad))); background: var(--surface-dark); color: var(--on-brand);
+  border-top: 1px solid var(--border-dark); font-size: 0.95rem;
 }
 footer { padding-bottom: 5.5rem; } /* room for the WhatsApp button */
-footer :focus-visible { outline-color: var(--haldi); }
+footer :focus-visible { outline-color: var(--brand-on-dark); }
 footer img { filter: brightness(0) invert(1); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+footer a { display: inline-block; text-decoration: none; transition: color 0.18s ease, transform 0.18s ease; }
+footer a:hover { color: var(--brand-on-dark); transform: translateY(-1px); text-decoration: none; }
 
-.place { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem clamp(2rem, 7vw, 7rem); padding-bottom: 1rem; font-size: 1.125rem; }
+.place { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem clamp(2rem, 7vw, 7rem); padding-bottom: 1rem; font-size: 1rem; }
 .place address { max-width: 32ch; margin: 1.25rem 0 0.75rem; font-style: normal; }
-.map { width: 100%; height: 20rem; border: 0; background: #333; }
+.map { width: 100%; height: 20rem; border: 0; border-radius: 0.5rem; background: var(--surface-dark-2); }
 
 @media (max-width: 60rem) {
   footer, .place { grid-template-columns: 1fr; }

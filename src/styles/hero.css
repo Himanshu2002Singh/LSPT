@@ -1,42 +1,41 @@
 /* Hero: the bars are the loan itself, fading as it is repaid, like the logo */
-.hero { background: var(--haldi); overflow: hidden; }
+.hero { background: var(--brand-light); overflow: hidden; }
 .hero .wrap {
-  display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--gap) clamp(2rem, 7vw, 7rem); align-items: start;
-  padding-top: clamp(2.25rem, 3.6vw, 4rem);
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start;
+  padding-top: clamp(2rem, 3.4vw, 3.5rem);
 }
-.pitch p { max-width: 34ch; font-size: 1.3rem; }
-.pitch [lang] { margin-block: 1.4rem 0.3rem; font-weight: 600; }
-.pitch .btn { margin-top: 1.5rem; }
-.calc { display: grid; gap: 1.1rem; }
-.emi { font-size: 1.3rem; }
-.emi strong { font-size: clamp(2.4rem, 4vw, 3.4rem); font-stretch: 112%; font-weight: 640; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pitch p { max-width: 38ch; font-size: 1.05rem; color: var(--soft); }
+.pitch [lang] { margin-block: 1.1rem 0.3rem; font-weight: 500; color: var(--ink); }
+.pitch .btn { margin-top: 1.35rem; }
+.calc { display: grid; gap: 1rem; padding: 1.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.75rem; }
+.emi { font-size: 1.05rem; }
+.emi strong { font-size: clamp(1.75rem, 2.8vw, 2.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--brand); }
 .slider { display: grid; grid-template-columns: 1fr auto; }
-.slider output { font-weight: 640; font-variant-numeric: tabular-nums; }
-.slider input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.slider output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--brand); cursor: pointer; }
 
-.bars { position: relative; display: flex; align-items: flex-end; gap: clamp(1px, 0.3vw, 4px); height: clamp(7rem, 20svh, 12rem); margin-top: 2.5rem; }
-.bars i { flex: 1; background: rgb(13 13 13 / var(--ink)); transform-origin: bottom; transition: height 0.25s; animation: rise 0.5s calc(var(--i) * 18ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1); }
-.bars .on { background: #fff; }
-.left { position: absolute; top: -1.25rem; right: max(var(--pad), calc(50% - 45rem + var(--pad))); font-size: 1.3rem; line-height: 1.2; text-align: right; }
-.left strong { display: block; font-size: clamp(2.4rem, 4vw, 3.4rem); font-stretch: 112%; font-weight: 640; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bars { position: relative; display: flex; align-items: flex-end; gap: clamp(1px, 0.3vw, 4px); height: clamp(6.5rem, 18svh, 11rem); margin-top: 2rem; }
+.bars i { flex: 1; background: var(--brand); opacity: var(--ink); border-radius: 2px 2px 0 0; transform-origin: bottom; transition: height 0.25s; animation: rise 0.5s calc(var(--i) * 18ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bars .on { background: var(--surface-dark); opacity: 1; }
+.left { position: absolute; top: -1rem; right: max(var(--pad), calc(50% - 45rem + var(--pad))); font-size: 1rem; line-height: 1.25; text-align: right; }
+.left strong { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .bars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.bars:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+.bars:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: -3px; }
 @keyframes rise { from { transform: scaleY(0); } }
 
-/* The whole hero fits the first screen: type follows the window height and the bars fill what is left */
 @media (min-width: 60.01rem) {
-  .hero { display: flex; flex-direction: column; height: min(100svh - 4.2rem, 56rem); min-height: 29.5rem; }
-  .hero .wrap { width: 100%; padding-top: min(3.6vw, 5svh); }
-  .hero h1 { font-size: clamp(2.6rem, min(5.6vw, 10svh), 5.6rem); }
-  .bars { flex: 1; height: auto; min-height: 6.5rem; margin-top: 1.75rem; }
+  .hero { display: flex; flex-direction: column; min-height: 29rem; }
+  .hero .wrap { width: 100%; padding-top: clamp(2.25rem, 4svh, 3.5rem); }
+  .hero h1 { font-size: clamp(1.95rem, min(3.6vw, 6.5svh), 2.95rem); }
+  .bars { height: clamp(6.5rem, 16svh, 10rem); margin-top: 2rem; }
 }
 /* On phones the calculator follows the first screen */
 @media (max-width: 60rem) {
   .hero { display: flex; flex-direction: column; }
   .hero .wrap { display: contents; }
   .pitch { padding: 2rem var(--pad) 0; }
-  .pitch p { font-size: 1.15rem; }
-  .calc { order: 1; padding: 2.5rem var(--pad) 0; background: #fff; }
+  .pitch p { font-size: 1rem; }
+  .calc { order: 1; margin: 1.5rem var(--pad) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

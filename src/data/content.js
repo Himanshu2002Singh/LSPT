@@ -12,7 +12,7 @@ export const homeSections = [
 ]
 
 const photo = (id) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=760`
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=800`
 
 export const loans = [
   {
@@ -28,6 +28,18 @@ export const loans = [
     uses: ['Medicines and tests', 'Books, uniforms and admission', 'Family functions', 'A leaking roof'],
     image: photo(8819146),
     alt: 'A girl in festive clothes hugging her father at home',
+    service: {
+      headline: 'Your goals, your pace.',
+      text: 'Life doesn’t always wait for payday. We’re here for the moments that matter.',
+      uses: [
+        'Health emergencies and medical bills',
+        'School fees, books and admissions',
+        'Weddings and family celebrations',
+        'Unexpected home repairs',
+      ],
+      image: '/loans/personal-loan.jpg',
+      alt: 'Young woman planning for medical care, education, family celebrations, and home repairs',
+    },
   },
   {
     name: 'Group loan',

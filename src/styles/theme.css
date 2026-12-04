@@ -1,0 +1,43 @@
+/*
+ * Centralized Website Theme Tokens
+ * ---------------------------------
+ * Change the color or font values below to update the entire website theme in one place.
+ * Also update <meta name="theme-color"> in index.html if you change --deep-green.
+ */
+:root {
+  /* Client Core Palette */
+  --deep-green: #123B32;
+  --emerald: #159B75;
+  --mint: #45C6A0;
+  --white: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Anek Latin Variable', 'Nirmala UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* Semantic Theme Tokens (derived from the palette above) */
+  --brand: var(--emerald);
+  --brand-hover: var(--deep-green);
+  --brand-light: color-mix(in srgb, var(--mint) 16%, var(--white));
+  --brand-tint: color-mix(in srgb, var(--mint) 30%, var(--white));
+  --brand-on-dark: var(--mint);
+
+  /* Surfaces */
+  --bg: var(--white);
+  --wash: color-mix(in srgb, var(--mint) 8%, var(--white));
+  --surface-dark: var(--deep-green);
+  --surface-dark-2: color-mix(in srgb, var(--deep-green) 80%, var(--emerald));
+  --surface-dark-3: color-mix(in srgb, var(--emerald) 55%, var(--white));
+  --border-dark: color-mix(in srgb, var(--white) 16%, var(--deep-green));
+
+  /* Text & Borders */
+  --ink: var(--deep-green);
+  --soft: color-mix(in srgb, var(--deep-green) 72%, var(--white));
+  --muted-on-dark: color-mix(in srgb, var(--white) 80%, var(--mint));
+  --line: color-mix(in srgb, var(--deep-green) 16%, var(--white));
+  --on-brand: var(--white);
+
+  /* Status & Utility */
+  --danger: #d4382c;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #128c4a;
+}

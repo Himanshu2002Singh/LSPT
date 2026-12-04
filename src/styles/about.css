@@ -1,29 +1,209 @@
-/* About: a founder in each corner, standing on the dark band that carries their thought */
-.founders { display: grid; grid-template-columns: 1fr minmax(0, 40rem) 1fr; align-items: end; padding: 1.5rem clamp(1rem, 4vw, 5rem) 0; background: var(--haldi); }
-.founders div { grid-area: 1 / 2; align-self: center; padding: 1rem 1rem 2.5rem; text-align: center; }
-.founders div p { max-width: 36ch; margin: 1.5rem auto 0; font-size: 1.3rem; text-wrap: balance; }
-.founders figure { position: relative; grid-row: 1; width: min(26vw, 25rem, 56svh - 3.25rem); margin: 0; }
-.founders figure:last-child { grid-column: 3; justify-self: end; }
-.founders img { width: 100%; height: auto; }
-.founders figure:last-child img { transform: scaleX(-1); } /* mirrored, so both founders face the middle */
-.founders figcaption { position: absolute; inset: auto 0 0.75rem; color: #fff; font-size: 1.3rem; font-weight: 640; text-align: center; }
-.thought { text-align: center; padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--ink); color: #fff; }
-.thought figure { margin-block: 0; }
-.thought blockquote { max-width: 34ch; margin: 0 auto; text-wrap: balance; font-size: clamp(1.6rem, 3.2vw, 2.9rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
-.thought figcaption { margin-top: 1.75rem; }
-
-.purpose { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
-.purpose div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1rem var(--gap); align-items: start; }
-.purpose p { max-width: 36ch; font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.35; }
-
-@media (max-width: 60rem) {
-  .founders { grid-template-columns: 1fr 1fr; padding-inline: var(--pad); }
-  .founders div { grid-area: 1 / 1 / auto / -1; padding: 1rem 0 2rem; }
-  .founders figure { grid-row: 2; width: min(100%, 20rem); }
-  .founders figure:last-child { grid-column: 2; }
-  .purpose div { grid-template-columns: 1fr; }
+/* About: editorial hero, alternating left/right square founder boxes, values, quote, and vision/mission */
+.about-hero {
+  background: var(--brand-light);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  text-align: center;
+}
+.about-hero .wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+.eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--brand-tint);
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.about-hero h1 {
+  max-width: 20ch;
+}
+.about-hero p {
+  max-width: 56ch;
+  font-size: 1.05rem;
+  color: var(--soft);
 }
 
-@media (max-width: 38rem) {
-  .founders figcaption { font-size: 1.1rem; }
+/* Alternating square founder sections */
+.founder-stories {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.founder-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.founder-box {
+  width: 100%;
+  max-width: 25rem;
+  justify-self: center;
+  aspect-ratio: 1 / 1;
+  padding: 1.75rem 1.25rem 0;
+  border-radius: 1rem;
+  border: 1px solid var(--brand-tint);
+  background: linear-gradient(180deg, var(--brand-light) 0%, var(--wash) 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.founder-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.founder-copy {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 52ch;
+}
+.founder-role {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.founder-copy h2 {
+  max-width: none;
+}
+.founder-lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.founder-copy p:not(.founder-lead) {
+  color: var(--soft);
+  line-height: 1.65;
+}
+
+/* Every second founder puts the square photo on the right on desktop */
+@media (min-width: 56.01rem) {
+  .founder-row:nth-child(even) {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .founder-row:nth-child(even) .founder-box {
+    order: 1;
+  }
+}
+
+/* Values strip */
+.values-section {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.section-head {
+  margin-bottom: 2rem;
+}
+.section-head h2 {
+  max-width: none;
+}
+.section-head p {
+  margin-top: 0.45rem;
+  color: var(--soft);
+  font-size: 1.02rem;
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.value-card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1.5rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.value-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+.value-card p {
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+/* Quote card */
+.thought-wrap {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+.thought {
+  margin: 0;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 0.875rem;
+  background: var(--surface-dark);
+  color: var(--on-brand);
+  text-align: center;
+}
+.thought blockquote {
+  max-width: 52ch;
+  margin: 0 auto;
+  text-wrap: balance;
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.thought figcaption {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-on-dark);
+}
+
+/* Vision & Mission */
+.purpose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding-top: clamp(2.5rem, 5vw, 4rem) !important;
+}
+.purpose > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 0.875rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
+}
+.purpose .tag {
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.purpose p {
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+@media (max-width: 56rem) {
+  .founder-row,
+  .values-grid,
+  .purpose {
+    grid-template-columns: 1fr;
+  }
+  .founder-box {
+    max-width: 21rem;
+    justify-self: start;
+  }
 }

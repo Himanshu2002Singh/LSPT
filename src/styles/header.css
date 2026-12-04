@@ -1,12 +1,14 @@
 /* Header */
 .top {
   position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--gap);
-  padding: 0.75rem max(var(--pad), calc(50% - 45rem + var(--pad))); background: #fff;
+  padding: 0.75rem max(var(--pad), calc(50% - 45rem + var(--pad))); background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .brand { margin-right: auto; }
-.top nav { display: flex; gap: 1.75rem; }
-.top nav a { text-decoration: none; }
-.top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.top nav { display: flex; gap: 0.5rem; }
+.top nav a { padding: 0.45rem 0.8rem; border-radius: 0.375rem; text-decoration: none; font-weight: 500; transition: color 0.18s ease, background-color 0.18s ease; }
+.top nav [aria-current] { color: var(--brand); background: var(--brand-light); font-weight: 600; }
+.top nav a:hover { color: var(--brand); background: var(--brand-light); text-decoration: none; }
 
 @media (max-width: 50rem) {
   .top { flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.6rem; }
