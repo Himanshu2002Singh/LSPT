@@ -21,6 +21,16 @@ export const loans = [
     uses: ['Festival stock', 'Sewing machines and tools', 'Raw material', 'Counters and signboards'],
     image: photo(41373889),
     alt: 'A tailor cutting cloth at his sewing machine',
+    service: {
+      headline: 'Level up your hustle.',
+      text: 'Stock up, buy a machine, or upgrade your work setup—built for small shops, tailors, and young side-hustles.',
+      uses: [
+        'Work laptops & creator gear',
+        'Sewing machines & workshop tools',
+        'Festival & retail inventory',
+        'Shop counters & signboards',
+      ],
+    },
   },
   {
     name: 'Personal loan',
@@ -47,6 +57,16 @@ export const loans = [
     uses: ['Tailoring and weaving', 'Dairy animals', 'Papad, pickle and snacks', 'Shared tools'],
     image: photo(41208170),
     alt: 'A group of women in sarees sitting together outside a house',
+    service: {
+      headline: 'Stronger together, always.',
+      text: 'Built for women who build and earn together—borrow as a trusted group and back each other’s growth.',
+      uses: [
+        'Tailoring, weaving & boutique kits',
+        'Homemade snacks, papad & pickles',
+        'Shared craft & workshop tools',
+        'Dairy & local micro-ventures',
+      ],
+    },
   },
   {
     name: 'Daily loan',
@@ -54,6 +74,16 @@ export const loans = [
     uses: ['Vegetables and fruit', 'Tea and snacks', 'Flowers and puja items', 'Toys and small goods'],
     image: photo(13103276),
     alt: 'A smiling woman selling vegetables at a market',
+    service: {
+      headline: 'Morning stock, sorted daily.',
+      text: 'Get fresh inventory for your stall, cart, or pop-up in the morning and repay smoothly from daily sales.',
+      uses: [
+        'Fresh vegetables & fruit baskets',
+        'Chai, coffee & quick snacks',
+        'Flowers & festive stall items',
+        'Pop-up carts & daily essentials',
+      ],
+    },
   },
   {
     name: 'Appliance loan',
@@ -61,6 +91,16 @@ export const loans = [
     uses: ['Coolers and fans', 'Televisions', 'Mixers and gas stoves', 'Beds and cupboards'],
     image: photo(5591639),
     alt: 'A woman loading a washing machine at home',
+    service: {
+      headline: 'Upgrade your space today.',
+      text: 'Bring home a study laptop, fridge, washing machine, or room setup now and pay in comfortable monthly steps.',
+      uses: [
+        'Student laptops & headphones',
+        'Fridges & cooling appliances',
+        'Washing machines & home care',
+        'Study desks, furniture & smart TVs',
+      ],
+    },
   },
 ]
 

@@ -1,16 +1,128 @@
-/* Loans: uniform square photo cards */
-.loans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 3rem) var(--gap); margin-top: 2.25rem; }
-.loans li { display: flex; flex-direction: column; }
-.loans img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.5rem; background: var(--wash); }
-.loans h3 { margin-top: 1rem; }
-.loans p { max-width: 44ch; margin: 0.35rem 0 0.7rem; color: var(--soft); }
-.loans a { margin-top: auto; align-self: flex-start; padding: 0.4rem 0.8rem; border-radius: 0.375rem; background: var(--brand-light); font-size: 0.92rem; font-weight: 600; color: var(--brand); text-decoration: none; transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease; }
-.loans a:hover { background: var(--brand); color: var(--on-brand); transform: translateY(-1px); text-decoration: none; }
+/* Loans: balanced 3x2 square photo cards + conversion CTA card */
+.loans-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.loans-all {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.375rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.loans-all:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+.loans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 3rem) var(--gap);
+  margin-top: 2.25rem;
+}
+
+.loans li {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.loans img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--wash);
+}
+
+.loans h3 {
+  margin-top: 1rem;
+}
+
+.loans p {
+  max-width: 44ch;
+  margin: 0.35rem 0 0.75rem;
+  color: var(--soft);
+}
+
+.loans li:not(.loan-cta) a {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.375rem;
+  background: var(--brand-light);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.loans li:not(.loan-cta) a:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.loan-cta {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 0.75rem;
+  background: var(--surface-dark);
+  color: var(--on-brand);
+  justify-content: center;
+}
+
+.loan-cta-tag {
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mint) 18%, transparent);
+  color: var(--brand-on-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.loan-cta h3 {
+  margin-top: 0.9rem;
+  font-size: 1.35rem;
+  color: var(--on-brand);
+}
+
+.loan-cta p {
+  margin: 0.6rem 0 1.4rem;
+  color: var(--muted-on-dark);
+}
+
+.loan-cta .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.loan-cta .btn:hover {
+  background: var(--mint);
+  color: var(--deep-green);
+}
 
 @media (max-width: 60rem) {
-  .loans { grid-template-columns: repeat(2, 1fr); }
+  .loans {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 38rem) {
-  .loans { grid-template-columns: 1fr; }
+  .loans {
+    grid-template-columns: 1fr;
+  }
 }

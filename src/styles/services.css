@@ -1,6 +1,7 @@
 /* Services: a menu of loans, then each one in full with square photos */
 .menu {
-  background: var(--brand-light);
+  background: linear-gradient(135deg, var(--brand-light) 0%, var(--wash) 100%);
+  border-bottom: 1px solid var(--line);
   padding-block: clamp(2rem, 4.5vw, 4rem);
 }
 
@@ -86,7 +87,8 @@
   max-width: 26rem;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 0.625rem;
+  border-radius: 1rem;
+  border: 1px solid var(--brand-tint);
   background: var(--wash);
   justify-self: center;
 }
@@ -116,9 +118,11 @@
 }
 
 .details li {
-  padding: 0.55rem 0;
+  padding: 0.6rem 0;
   border-top: 1px solid var(--line);
-  line-height: 1.35;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 /* Every second loan has its photo on the right. Phones keep the photo on top. */

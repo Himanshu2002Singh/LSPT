@@ -23,10 +23,16 @@ export default function Hero({ plan, setPlan }) {
     <section className="hero">
       <div className="wrap">
         <div className="pitch">
+          <span className="hero-pill">Transparent Small Credit • India</span>
           <h1>Small loans that get lighter every month</h1>
           <p lang="hi">हर किश्त के साथ बोझ थोड़ा हल्का।</p>
           <p>For your shop, your group or your home. See every instalment before you sign.</p>
           <a className="btn" href="#callback">Get a call back</a>
+          <ul className="trust-list">
+            <li>Written Key Fact Statement</li>
+            <li>Zero hidden charges</li>
+            <li>Direct bank transfer</li>
+          </ul>
         </div>
 
         <div className="calc">
@@ -40,13 +46,18 @@ export default function Hero({ plan, setPlan }) {
         </div>
       </div>
 
-      <div className="bars">
-        {owed.slice(0, months).map((o, i) => (
-          <i key={i} className={i === month - 1 ? 'on' : undefined} style={{ height: `${(o / amount) * 100}%`, '--ink': 1 - (i / months) * 0.86, '--i': i }} />
-        ))}
-        <span className="left" aria-hidden="true"><strong>{left}</strong>left in month {month}</span>
-        <input type="range" aria-label="Month" aria-valuetext={`${left} left in month ${month}`} min="1" max={months} value={month} onChange={(e) => setPicked(+e.target.value)} />
-      </div>
+        <div className="bars-wrap wrap">
+          <div className="bars-head">
+            <span>Drag across months to see your remaining balance</span>
+            <span className="left" aria-hidden="true"><strong>{left}</strong> left in month {month}</span>
+          </div>
+          <div className="bars">
+            {owed.slice(0, months).map((o, i) => (
+              <i key={i} className={i === month - 1 ? 'on' : undefined} style={{ height: `${(o / amount) * 100}%`, '--ink': 1 - (i / months) * 0.86, '--i': i }} />
+            ))}
+            <input type="range" aria-label="Month" aria-valuetext={`${left} left in month ${month}`} min="1" max={months} value={month} onChange={(e) => setPicked(+e.target.value)} />
+          </div>
+        </div>
     </section>
   )
 }

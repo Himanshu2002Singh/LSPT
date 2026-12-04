@@ -1,17 +1,80 @@
 /* Contact */
-.reach { background: var(--brand-light); }
-.reach .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.25rem, 4vw, 3.5rem); }
-.reach dl { display: grid; grid-template-columns: auto 1fr; align-items: baseline; margin: 1.75rem 0 0; }
-.reach dt, .reach dd { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.45; }
-.reach dt { padding-right: 2rem; font-weight: 600; color: var(--soft); }
-.reach dd { font-weight: 500; overflow-wrap: anywhere; }
-.reach dd a { display: inline-block; color: var(--ink); text-decoration: none; transition: color 0.18s ease, transform 0.18s ease; }
-.reach dd a:hover { color: var(--brand); transform: translateX(3px); text-decoration: none; }
-.reach address { max-width: 34ch; font-style: normal; margin-bottom: 0.25rem; }
-.reach .map { height: 100%; min-height: 20rem; }
-.reach + .callback { margin-top: 0; }
-.reach + .callback .contact { display: none; } /* already listed above */
+
+.reach {
+  background: linear-gradient(135deg, var(--brand-light) 0%, var(--wash) 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.reach .wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.reach dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  margin: 1.75rem 0 0;
+}
+
+.reach dt,
+.reach dd {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.reach dt {
+  padding-right: 2rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.reach dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.reach dd a {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.reach dd a:hover {
+  color: var(--brand);
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+.reach address {
+  max-width: 34ch;
+  font-style: normal;
+  margin-bottom: 0.25rem;
+}
+
+.reach .map {
+  height: 100%;
+  min-height: 20rem;
+}
+
+.reach+.callback {
+  margin-top: 0;
+}
+
+.reach+.callback .contact {
+  display: none;
+}
+
+/* already listed above */
 
 @media (max-width: 60rem) {
-  .reach .wrap { grid-template-columns: 1fr; }
+  .reach .wrap {
+    grid-template-columns: 1fr;
+  }
 }

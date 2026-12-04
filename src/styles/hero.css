@@ -1,43 +1,203 @@
-/* Hero: the bars are the loan itself, fading as it is repaid, like the logo */
-.hero { background: var(--brand-light); overflow: hidden; }
+
+/* Hero: clean split layout with balanced trust cues and interactive reducing-balance chart */
+.hero {
+  background: linear-gradient(180deg, var(--brand-light) 0%, var(--wash) 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
 .hero .wrap {
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start;
-  padding-top: clamp(2rem, 3.4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--gap) clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+  padding-top: clamp(2rem, 3.6vw, 3.5rem);
 }
-.pitch p { max-width: 38ch; font-size: 1.05rem; color: var(--soft); }
-.pitch [lang] { margin-block: 1.1rem 0.3rem; font-weight: 500; color: var(--ink); }
-.pitch .btn { margin-top: 1.35rem; }
-.calc { display: grid; gap: 1rem; padding: 1.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.75rem; }
-.emi { font-size: 1.05rem; }
-.emi strong { font-size: clamp(1.75rem, 2.8vw, 2.4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--brand); }
-.slider { display: grid; grid-template-columns: 1fr auto; }
-.slider output { font-weight: 600; font-variant-numeric: tabular-nums; }
-.slider input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--brand); cursor: pointer; }
 
-.bars { position: relative; display: flex; align-items: flex-end; gap: clamp(1px, 0.3vw, 4px); height: clamp(6.5rem, 18svh, 11rem); margin-top: 2rem; }
-.bars i { flex: 1; background: var(--brand); opacity: var(--ink); border-radius: 2px 2px 0 0; transform-origin: bottom; transition: height 0.25s; animation: rise 0.5s calc(var(--i) * 18ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1); }
-.bars .on { background: var(--surface-dark); opacity: 1; }
-.left { position: absolute; top: -1rem; right: max(var(--pad), calc(50% - 45rem + var(--pad))); font-size: 1rem; line-height: 1.25; text-align: right; }
-.left strong { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.bars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.bars:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: -3px; }
-@keyframes rise { from { transform: scaleY(0); } }
-
-@media (min-width: 60.01rem) {
-  .hero { display: flex; flex-direction: column; min-height: 29rem; }
-  .hero .wrap { width: 100%; padding-top: clamp(2.25rem, 4svh, 3.5rem); }
-  .hero h1 { font-size: clamp(1.95rem, min(3.6vw, 6.5svh), 2.95rem); }
-  .bars { height: clamp(6.5rem, 16svh, 10rem); margin-top: 2rem; }
+.hero-pill {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--brand-tint);
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
-/* On phones the calculator follows the first screen */
+
+.pitch p {
+  max-width: 38ch;
+  font-size: 1.05rem;
+  color: var(--soft);
+}
+
+
+.pitch [lang] {
+  margin-block: 1rem 0.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pitch .btn {
+  margin-top: 1.35rem;
+}
+
+
+.trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.trust-list li::before {
+  content: '✓ ';
+  color: var(--brand);
+}
+
+.calc {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: 0 10px 28px rgb(18 59 50 / 0.06);
+}
+
+.emi {
+  font-size: 1.05rem;
+}
+
+
+.emi strong {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.slider output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+
+.bars-wrap {
+  display: block !important;
+  padding-top: 2rem !important;
+  padding-bottom: 0;
+}
+
+.bars-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.left {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.left strong {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.35vw, 5px);
+  height: clamp(5.5rem, 13svh, 8.5rem);
+}
+
+.bars i {
+  flex: 1;
+  background: var(--brand);
+  opacity: var(--ink);
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  transition: height 0.25s;
+  animation: rise 0.5s calc(var(--i) * 18ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bars .on {
+  background: var(--surface-dark);
+  opacity: 1;
+}
+
+.bars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.bars:has(:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 @media (max-width: 60rem) {
-  .hero { display: flex; flex-direction: column; }
-  .hero .wrap { display: contents; }
-  .pitch { padding: 2rem var(--pad) 0; }
-  .pitch p { font-size: 1rem; }
-  .calc { order: 1; margin: 1.5rem var(--pad) 0; }
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .pitch p {
+    font-size: 1rem;
+  }
+
+  .bars-wrap {
+    padding-top: 1.75rem !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bars i { animation: none; transition: none; }
+  .bars i {
+    animation: none;
+    transition: none;
+  }
 }

@@ -34,6 +34,18 @@ export const thought =
   'A loan is a promise from both sides. You promise to repay it. We promise that you will know the full cost before you sign, and that someone will pick up when you call.'
 
 export const purpose = [
-  ['Our vision', 'Fair credit for every ambition', 'Whether you run a local shop, lead a women’s group, support your family, or are a student or young earner starting out — you deserve credit with terms you can actually understand.'],
-  ['Our mission', 'Zero hidden math, real human support', 'We listen to what you need, suggest an instalment plan that fits your monthly budget, and put every rupee of the cost upfront in writing before you say yes.'],
+  {
+    id: 'vision',
+    tag: 'Our vision',
+    title: 'Credit that backs every dream, at every stage.',
+    text: 'Whether you’re a student investing in skills, a young earner launching a side-hustle, a women’s group growing together, or a family shop restocking—you deserve fair credit with zero guesswork.',
+    points: ['Students & young earners', 'Local shops & side-hustles', 'Women’s groups & families'],
+  },
+  {
+    id: 'mission',
+    tag: 'Our mission',
+    title: 'Zero hidden math. Real humans on your side.',
+    text: 'We listen to what you’re building, match an instalment to your monthly budget, and put every rupee of the cost upfront in writing before you say yes.',
+    points: ['Upfront Key Fact Statement', 'Budget-friendly monthly EMIs', 'Direct call & WhatsApp support'],
+  },
 ]
