@@ -273,7 +273,6 @@
 }
 
 @media (max-width: 56rem) {
-
   .founder-row,
   .values-grid,
   .purpose {
@@ -281,7 +280,7 @@
   }
 
   .founder-box {
-    max-width: 21rem;
-    justify-self: start;
+    max-width: 22rem;
+    justify-self: center;
   }
 }

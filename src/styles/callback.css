@@ -30,4 +30,5 @@ form > p { grid-column: 1 / -1; }
 
 @media (max-width: 38rem) {
   form { grid-template-columns: 1fr; }
+  form .btn { width: 100%; }
 }

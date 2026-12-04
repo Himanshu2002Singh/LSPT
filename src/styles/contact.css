@@ -78,3 +78,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 36rem) {
+  .reach dl {
+    grid-template-columns: 1fr;
+  }
+
+  .reach dt {
+    padding: 0.75rem 0 0.15rem;
+  }
+
+  .reach dd {
+    border-top: 0;
+    padding: 0 0 0.75rem;
+  }
+}

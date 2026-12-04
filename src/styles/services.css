@@ -137,14 +137,19 @@
 }
 
 @media (max-width: 60rem) {
-
   .menu .wrap,
   .details section {
     grid-template-columns: 1fr;
   }
 
   .details img {
-    max-width: 22rem;
-    justify-self: start;
+    max-width: 24rem;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 38rem) {
+  .details ul {
+    grid-template-columns: 1fr;
   }
 }
