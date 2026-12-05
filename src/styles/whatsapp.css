@@ -1,3 +1,49 @@
 /* WhatsApp button */
-.wa { position: fixed; right: 0.65rem; bottom: 1rem; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--whatsapp); color: var(--on-brand); box-shadow: 0 0 0 3px var(--bg); }
-.wa:hover, .wa:focus-visible { background: var(--whatsapp-hover); }
+
+.wa {
+  position: fixed;
+  right: 0.85rem;
+  bottom: 1rem;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: var(--on-brand);
+  box-shadow: 0 0 0 3px var(--bg);
+  animation: waPulse 2.8s infinite ease-out;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.wa:hover,
+.wa:focus-visible {
+  background: var(--whatsapp-hover);
+  color: var(--on-brand);
+  transform: scale(1.07);
+}
+
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 3px rgb(37 211 102 / 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 14px rgb(37 211 102 / 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 3px rgb(37 211 102 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa {
+    animation: none;
+  }
+
+  .wa:hover {
+    transform: none;
+  }
+}

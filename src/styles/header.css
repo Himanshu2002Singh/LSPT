@@ -112,6 +112,11 @@
 
     .top nav.open {
       display: flex;
+      animation: navDrop 0.22s ease-out;
+    }
+
+    @keyframes navDrop {
+      from { opacity: 0; transform: translateY(-8px); }
     }
 
     .top nav a {
